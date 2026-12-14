@@ -8,7 +8,7 @@ import { BotIcon, CloseIcon, MenuIcon } from "@/app/icons";
 
 const navLinks = [
   { href: "/services", label: "Services" },
-  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
 ];
 
 function isActive(pathname: string, href: string) {

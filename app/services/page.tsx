@@ -1,44 +1,81 @@
 // app/services/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ChecklistIcon,
-  CloudSyncIcon,
-  DatabaseIcon,
-  PlugIcon,
-} from "@/app/icons";
+import { AlertTriangleIcon, ChecklistIcon, ClockIcon } from "@/app/icons";
 import { buildPageMetadata } from "@/lib/seo";
 import FaqSection from "@/components/shared/FaqSection";
 
 const faqs = [
   {
-    question: "What tools does Automatoro integrate with?",
+    question: "Do we have to pick all three?",
     answer:
-      "ClickUp, Airtable, and most tools with an API or an existing Zapier/Make connection. If your stack isn't listed, tell us on the discovery call - most integrations are custom-built anyway.",
+      "No. Most offices start with the one that costs them the most time today. The free plan helps you see which one that is.",
   },
   {
-    question: "Do I need to change how my team works?",
+    question: "Who writes the messages patients receive?",
     answer:
-      "No. Automations are built around your existing workflow, not the other way around - we adapt to your process instead of asking you to adopt a new tool.",
+      "We draft them in plain, friendly language and your team approves the wording before anything goes out. You can change it any time.",
   },
   {
-    question: "What does \"human-in-the-loop\" mean?",
+    question: "What happens with real emergencies after hours?",
     answer:
-      "Every automated workflow pauses for your approval before anything client-facing goes out. Nothing ships without a human sign-off.",
+      "They are flagged to the doctor or whoever you choose, right away, with the patient's answers. The flow never tries to handle an emergency on its own.",
   },
   {
     question: "How long does it take to go live?",
     answer:
-      "It depends on scope - a single integration often ships in days, while a multi-step workflow takes longer. Timeline gets scoped on the discovery call once we know your process.",
+      "It depends on your office and your tools. We agree on the scope and timeline together before anything is built.",
   },
 ];
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Tool Integration & Human-in-the-Loop Automation",
+  title: "Dental Front Desk Automation: Intake, Recall, After Hours",
   description:
-    "Deep tool integrations, human-in-the-loop workflow automation, and custom adapters built around how your team already works. See the framework.",
+    "New-patient intake by phone, recall texts for overdue patients, and after-hours triage and booking for dental offices. Start with a free one-page plan.",
   path: "/services",
 });
+
+const services = [
+  {
+    icon: ClockIcon,
+    tag: "Intake",
+    title: "New-patient intake by phone",
+    today:
+      "New patients download a PDF packet, fill it in by hand, and someone types it all in again, including the insurance card.",
+    withUs: [
+      "When the appointment is booked, the patient gets a link by text.",
+      "They snap a photo of their insurance card and ID, and answer the medical history on their phone.",
+      "Missing or unclear fields are caught right away, so the patient can fix them before the visit.",
+      "Your front desk gets one clean summary per patient before they walk in.",
+    ],
+  },
+  {
+    icon: ChecklistIcon,
+    tag: "Recall",
+    title: "Recall texts that fill cleaning slots",
+    today:
+      "Patients who are overdue for a cleaning rarely call on their own, and reminder calls take time nobody has.",
+    withUs: [
+      "A short sequence of three friendly texts, a few days apart.",
+      "Patients answer YES, pick a day, or say LATER.",
+      "It stops as soon as someone replies or books, and honors STOP right away.",
+      "Only patients who agreed to receive texts from your office are contacted.",
+    ],
+  },
+  {
+    icon: AlertTriangleIcon,
+    tag: "After hours",
+    title: "After-hours triage and booking",
+    today:
+      "When the office is closed, patients get voicemail. Someone in pain often calls the next office, and someone who wanted a cleaning forgets to call back.",
+    withUs: [
+      "Patients get an instant reply by text or on your website, any time.",
+      "A few short questions sort real emergencies from everything else.",
+      "Emergencies are flagged to the doctor right away; everyone else is lined up for your first open slots.",
+      "Missed calls during the day get a text back, so the caller doesn't move on.",
+    ],
+  },
+];
 
 export default function ServicesPage() {
   const jsonLd = {
@@ -47,43 +84,22 @@ export default function ServicesPage() {
     name: "Automatoro",
     url: "https://www.automatoro.com/services",
     description:
-      "Automation services covering tool integration, human-in-the-loop workflow automation, and custom workflow adapters for B2B teams.",
+      "Automations for dental front desks: new-patient intake by phone, recall texts, and after-hours triage and booking.",
     provider: {
       "@type": "Organization",
       name: "Automatoro",
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Automation Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Tool Integration & Data Sync",
-            description:
-              "Deep integrations with ClickUp, Airtable, and your existing stack, bridging siloed data pools.",
-          },
+      name: "Dental Front Desk Automations",
+      itemListElement: services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: s.title,
+          description: s.today,
         },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Human-in-the-Loop Workflow Automation",
-            description:
-              "Automated workflows with a built-in approval step, so a human signs off before anything client-facing goes out.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Custom Workflow Adapters",
-            description:
-              "Automations built around your existing process instead of asking your team to adopt new tools.",
-          },
-        },
-      ],
+      })),
     },
   };
 
@@ -97,63 +113,66 @@ export default function ServicesPage() {
 
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-semibold tracking-tight text-on-surface sm:text-5xl">
-          Enterprise-grade automation made simple.
+          What we set up for dental offices.
         </h1>
         <p className="mx-auto max-w-2xl text-lg leading-8 text-on-surface-variant sm:text-xl">
-          Three principles guide every workflow Automatoro builds: connect to the tools you
-          already use, keep a human in control of anything that matters, and fit into your
-          process instead of forcing you into ours.
+          Three automations that take repetitive work off your front desk. Each one is built
+          around the phone line, website and software your office already uses, and your team
+          approves anything that goes to patients.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-        <div className="flex flex-col justify-between rounded-2xl border border-outline-variant/30 bg-surface-container-low p-6 sm:p-8 md:col-span-7 md:p-10">
-          <div>
-            <span className="mb-4 inline-block rounded-full bg-primary/10 px-3 py-1 font-mono text-xs text-primary sm:text-sm">
-              Integrations
-            </span>
-            <h2 className="mb-4 text-2xl font-medium text-on-surface">Tool Connectivity</h2>
-            <p className="max-w-md text-lg leading-7 text-on-surface-variant">
-              Deep integrations with ClickUp, Airtable, and your existing stack. We bridge the
-              gap between siloed data pools effortlessly.
-            </p>
-          </div>
-          <div className="mt-8 flex gap-4 text-on-surface-variant/50">
-            <CloudSyncIcon className="h-8 w-8" />
-            <DatabaseIcon className="h-8 w-8" />
-            <PlugIcon className="h-8 w-8" />
-          </div>
-        </div>
-        <div className="flex flex-col justify-center rounded-2xl bg-primary-container p-6 text-on-primary-container sm:p-8 md:col-span-5 md:p-10">
-          <ChecklistIcon className="mb-6 h-10 w-10" />
-          <h2 className="mb-4 text-2xl font-medium">Human-in-the-Loop</h2>
-          <p className="text-lg leading-7 opacity-90">
-            Automation with an approval step. You keep full control while AI handles the
-            mundane pre-processing.
-          </p>
-        </div>
-        <div className="flex flex-col items-center gap-8 rounded-2xl border border-outline-variant/30 bg-surface-container-low p-6 sm:p-8 md:col-span-12 md:flex-row md:p-10">
-          <div className="flex-1">
-            <h2 className="mb-4 text-2xl font-medium text-on-surface">Seamless Fit</h2>
-            <p className="text-lg leading-7 text-on-surface-variant">
-              We adapt to your workflows, not the other way around. We build custom adapters
-              for the unique way you do business.
-            </p>
-          </div>
-        </div>
+      <div className="flex flex-col gap-6">
+        {services.map((s) => (
+          <section
+            key={s.title}
+            className="rounded-2xl border border-outline-variant/30 bg-surface-container-low p-6 sm:p-8 md:p-10"
+          >
+            <div className="mb-6 flex items-center gap-4">
+              <s.icon className="h-8 w-8 text-primary" />
+              <div>
+                <span className="mb-1 inline-block rounded-full bg-primary/10 px-3 py-1 font-mono text-xs text-primary sm:text-sm">
+                  {s.tag}
+                </span>
+                <h2 className="text-2xl font-medium text-on-surface">{s.title}</h2>
+              </div>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2">
+              <div>
+                <h3 className="mb-2 font-mono text-xs uppercase tracking-widest text-on-surface-variant">
+                  Today
+                </h3>
+                <p className="text-lg leading-7 text-on-surface-variant">{s.today}</p>
+              </div>
+              <div>
+                <h3 className="mb-2 font-mono text-xs uppercase tracking-widest text-primary">
+                  With Automatoro
+                </h3>
+                <ul className="list-disc space-y-2 pl-5 text-lg leading-7 text-on-surface-variant">
+                  {s.withUs.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        ))}
       </div>
 
       <FaqSection faqs={faqs} />
 
       <div className="flex flex-col items-center gap-4 rounded-2xl border border-outline-variant/30 bg-surface-container p-8 text-center sm:p-12">
         <h2 className="text-2xl font-semibold text-on-surface sm:text-3xl">
-          Ready to map your process?
+          Not sure where to start?
         </h2>
+        <p className="max-w-xl text-lg leading-8 text-on-surface-variant">
+          We&apos;ll send you a free one-page plan for your office, yours either way.
+        </p>
         <Link
           href="/contact"
           className="mt-2 cursor-pointer rounded-full bg-primary-container px-8 py-4 text-lg font-medium text-on-primary-container transition-transform hover:scale-[1.02]"
         >
-          Talk to an expert
+          Get my free plan
         </Link>
       </div>
     </main>

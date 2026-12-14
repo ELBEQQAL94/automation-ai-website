@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Automatoro",
   description:
-    "Tell us about your workflow and we'll get back to you shortly. No account managers, no handoffs - direct access to whoever builds your automation.",
+    "Ask for a free one-page plan for your dental office. You'll hear back directly from the person who builds it.",
   path: "/contact",
 });
 
@@ -18,10 +18,10 @@ export default function ContactPage() {
           Get in touch
         </h1>
         <h2 className="text-3xl font-semibold tracking-tight text-on-surface sm:text-4xl">
-          Talk to an expert.
+          Get a free plan for your office.
         </h2>
         <p className="mx-auto mt-3 max-w-lg text-lg leading-8 text-on-surface-variant">
-          Tell us about your workflow and we&apos;ll get back to you shortly.
+          Tell us your office name and what takes the most time at your front desk. We&apos;ll reply by email.
         </p>
       </div>
       <ContactForm />

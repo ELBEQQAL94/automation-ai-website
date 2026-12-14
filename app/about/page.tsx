@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About Automatoro",
   description:
-    "Automatoro is a hands-on automation service run by Youssef Elbeqqal - no account managers, no handoffs, direct access to whoever builds your workflow.",
+    "Automatoro sets up simple automations for dental front desks. Founded by Youssef El Beqqal: you talk directly to the person who builds your setup.",
   path: "/about",
 });
 
@@ -18,41 +18,38 @@ export default function AboutPage() {
           About Automatoro
         </h1>
         <p className="text-lg leading-8 text-on-surface-variant">
-          Automatoro is a hands-on automation service, built and run by Youssef Elbeqqal. It
-          started from a simple observation: most growing teams don't have a technology
-          problem, they have a repetition problem - the same manual handoffs, retyped into
-          three different tools, every single day.
+          Automatoro sets up simple automations for dental front desks. It was founded by
+          Youssef El Beqqal, a software engineer, after seeing how much of a front desk&apos;s day
+          goes to the same tasks: retyping paper forms, calling patients who are overdue for a
+          cleaning, and catching up on calls that came in while the office was closed.
         </p>
       </div>
 
       <section>
-        <h2 className="mb-3 text-2xl font-medium text-on-surface">Why this exists</h2>
+        <h2 className="mb-3 text-2xl font-medium text-on-surface">What we believe</h2>
         <p className="text-lg leading-7 text-on-surface-variant">
-          Most automation advice defaults to one of two extremes: hire more people to absorb
-          the busywork, or hand everything to a fully autonomous AI and hope for the best.
-          Neither actually fixes the process. Automatoro builds the middle path - workflows
-          that do the repetitive work, and a human who still approves anything that touches a
-          client or a decision that matters.
+          A dental office doesn&apos;t need a big new system. It needs the repetitive part of the
+          front desk handled, with people still in charge of patients. Every automation we set
+          up uses wording your team approves, and anything urgent always goes to a person.
         </p>
       </section>
 
       <section>
-        <h2 className="mb-3 text-2xl font-medium text-on-surface">How I work</h2>
+        <h2 className="mb-3 text-2xl font-medium text-on-surface">How we work</h2>
         <p className="text-lg leading-7 text-on-surface-variant">
-          Automatoro is early-stage and intentionally small - no account managers, no
-          handoffs between sales and delivery. You talk to the person who scopes your
-          workflow and builds it, from the first call through to it running in production.
+          Automatoro is small on purpose. There are no account managers and no handoffs: you
+          talk to the person who plans your setup and builds it. We start with a free one-page
+          plan for your office, and you decide from there.
         </p>
       </section>
 
       <section>
-        <h2 className="mb-3 text-2xl font-medium text-on-surface">What I build</h2>
+        <h2 className="mb-3 text-2xl font-medium text-on-surface">What we set up</h2>
         <p className="text-lg leading-7 text-on-surface-variant">
-          Integrations between the tools you already use, human-in-the-loop automations that
-          pause for your approval before anything ships, and custom workflow adapters for
-          the specific way your team operates.{" "}
+          New-patient intake by phone, recall texts for overdue patients, and after-hours
+          triage and booking.{" "}
           <Link href="/services" className="font-medium text-primary underline hover:opacity-80">
-            See the full framework
+            See how each one works
           </Link>
           .
         </p>
@@ -60,13 +57,13 @@ export default function AboutPage() {
 
       <div className="rounded-2xl border border-outline-variant/30 bg-surface-container-low p-8 text-center">
         <p className="mb-4 text-lg text-on-surface-variant">
-          Have a process worth automating?
+          Want to see what this would look like for your office?
         </p>
         <Link
           href="/contact"
           className="cursor-pointer rounded-full bg-primary-container px-8 py-4 text-lg font-medium text-on-primary-container transition-transform hover:scale-[1.02]"
         >
-          Talk to an expert
+          Get a free plan
         </Link>
       </div>
     </main>

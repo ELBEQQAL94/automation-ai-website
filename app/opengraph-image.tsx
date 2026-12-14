@@ -1,7 +1,7 @@
 // app/opengraph-image.tsx
 import { ImageResponse } from "next/og";
 
-export const alt = "Automatoro - AI-Powered Process Automation";
+export const alt = "Automatoro - Automations for Dental Front Desks";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -33,7 +33,7 @@ export default function Image() {
           Automatoro
         </div>
         <div style={{ display: "flex", fontSize: 32, color: "#bbcabf", marginTop: 12 }}>
-          Eliminate manual busywork. Automatically.
+          Simple automations for dental front desks.
         </div>
       </div>
     ),

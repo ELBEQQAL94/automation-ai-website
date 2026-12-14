@@ -32,10 +32,10 @@ export default function PrivacyPolicyPage() {
       <p className="text-lg leading-8 text-on-surface-variant">
         Questions in the meantime can be sent to{" "}
         <a
-          href="mailto:elbeqqal.youssef@gmail.com"
+          href="mailto:youssef@automatoro.com"
           className="font-medium text-primary underline hover:opacity-80"
         >
-          elbeqqal.youssef@gmail.com
+          youssef@automatoro.com
         </a>
         .
       </p>

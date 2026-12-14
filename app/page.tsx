@@ -1,18 +1,6 @@
 // app/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  SiAirtable,
-  SiClickup,
-  SiDropbox,
-  SiFigma,
-  SiGmail,
-  SiGoogledrive,
-  SiHubspot,
-  SiNotion,
-  SiQuickbooks,
-  SiZapier,
-} from "react-icons/si";
 import { HeroDiagram } from "./hero-diagram";
 import {
   AlertTriangleIcon,
@@ -20,141 +8,149 @@ import {
   ClockIcon,
   GaugeIcon,
   SparkleIcon,
-  TrendingUpIcon,
   UnlockIcon,
   UserMinusIcon,
 } from "./icons";
 import { buildPageMetadata } from "@/lib/seo";
-import { getAllPosts } from "@/lib/blog";
-import BlogList from "@/components/blog/BlogList";
 import FaqSection from "@/components/shared/FaqSection";
 
-const DEMO_LINK = "https://task-router-pi.vercel.app/";
-
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = buildPageMetadata({
-  title: "Automatoro | Eliminate Manual Busywork",
+  title: "Automatoro | Automations for Dental Front Desks",
   description:
-    "AI-powered automation that connects the tools your team already uses, cuts manual busywork, and keeps a human in control of every important decision.",
+    "Automatoro sets up simple automations for dental offices: new-patient intake by phone, recall texts that fill cleaning slots, and after-hours triage and booking.",
   path: "/",
 });
-
-const supportedTools = [
-  { name: "ClickUp", icon: SiClickup },
-  { name: "Airtable", icon: SiAirtable },
-  { name: "Gmail", icon: SiGmail },
-  { name: "HubSpot", icon: SiHubspot },
-  { name: "Google Drive", icon: SiGoogledrive },
-  { name: "Figma", icon: SiFigma },
-  { name: "Notion", icon: SiNotion },
-  { name: "Dropbox", icon: SiDropbox },
-  { name: "Zapier", icon: SiZapier },
-  { name: "QuickBooks", icon: SiQuickbooks },
-];
 
 const problems = [
   {
     icon: ClockIcon,
-    title: "Manual Busywork",
-    body: "Copy-pasting client data between your PM tool and your database shouldn't be anyone's job. Reclaim that focus for high-value work.",
-  },
-  {
-    icon: AlertTriangleIcon,
-    title: "Cracks in the System",
-    body: "Human error leads to missed deadlines and dropped tasks. Automation keeps handoffs consistent.",
+    title: "Typing in paper forms",
+    body: "New patients print a PDF packet, fill it in by hand, and someone at the front desk types it all in again, insurance card included.",
   },
   {
     icon: UserMinusIcon,
-    title: "The Hiring Trap",
-    body: "Don't solve process problems with more headcount. Scale output without inflating payroll.",
+    title: "Patients who drift away",
+    body: "Patients who are overdue for a cleaning rarely call on their own. Without a reminder, those chairs stay empty.",
+  },
+  {
+    icon: AlertTriangleIcon,
+    title: "Nobody there after hours",
+    body: "When the office is closed, a patient with a question or a toothache gets voicemail and often calls the next office instead.",
   },
 ];
 
-const faqs = [
+const services = [
   {
-    question: "Is this fully autonomous AI?",
-    answer:
-      "No. Every automated workflow pauses for your approval before anything client-facing goes out - Automatoro augments your process, it doesn't replace human judgment on anything that matters.",
+    tag: "Intake",
+    title: "New-patient intake by phone",
+    body: "Patients snap a photo of their insurance card and ID and answer the medical history on their phone. Your front desk gets the details already typed and checked before the patient walks in.",
   },
   {
-    question: "Who is Automatoro built for?",
-    answer:
-      "Growing teams and agencies running on tools like ClickUp and Airtable who are hitting a scaling wall - too much manual handoff and re-typing between systems to keep adding volume by hand.",
+    tag: "Recall",
+    title: "Recall texts that fill cleaning slots",
+    body: "A short, friendly text sequence for patients who are overdue for a cleaning. It stops as soon as someone replies or books.",
   },
   {
-    question: "How is this different from just hiring more people?",
-    answer:
-      "Headcount absorbs busywork without fixing it - the same manual handoffs just get spread across more people. Automatoro removes the repetitive work itself, so volume can grow without payroll scaling in lockstep.",
+    tag: "After hours",
+    title: "After-hours triage and booking",
+    body: "At night and on weekends, patients get an answer by text or on your website. Real emergencies are flagged to the doctor, and everyone else is lined up for your first open slots. Missed calls get a text back.",
+  },
+];
+
+const steps = [
+  {
+    title: "1. A free plan for your office",
+    body: "We look at how your office works today and send you a one-page plan you can use, whether or not you work with us.",
   },
   {
-    question: "What if I don't use ClickUp or Airtable?",
-    answer:
-      "Those are just the most common stack we see. If your tool has an API, or an existing Zapier/Make connection, it can likely be integrated too.",
+    title: "2. We set it up",
+    body: "If you want it running, we set it up around the tools and phone number you already use. Your team approves anything before it goes to patients.",
   },
   {
-    question: "How do I get started?",
-    answer:
-      "Book a discovery call through the contact page. We map your current process first, then scope what to automate and how long it'll take.",
+    title: "3. You keep control",
+    body: "You see what goes out and what comes back. Nothing replaces your front desk; it takes the repetitive part off their plate.",
   },
 ];
 
 const benefits = [
   {
     icon: GaugeIcon,
-    title: "Hours back every week",
-    body: "Reclaim time lost to repetitive document handling and data entry, redirected toward client work.",
-  },
-  {
-    icon: TrendingUpIcon,
-    title: "Scales without headcount",
-    body: "Take on more volume without adding staff - the coordination overhead stops scaling linearly.",
-  },
-  {
-    icon: UnlockIcon,
-    title: "You keep full control",
-    body: "Every automated workflow waits for your approval before anything client-facing goes out.",
+    title: "Less retyping at the front desk",
+    body: "Patient details arrive typed and checked, so your team spends the time on patients instead of data entry.",
   },
   {
     icon: SparkleIcon,
-    title: "Zero process overhaul",
-    body: "Go live with no disruption. We work in the background of the tools you already use.",
+    title: "Fuller hygiene schedule",
+    body: "Overdue patients get a reminder that's easy to answer, so open cleaning slots get filled with people you already know.",
+  },
+  {
+    icon: UnlockIcon,
+    title: "Your team stays in charge",
+    body: "Messages to patients follow wording you approve. Emergencies always go to a person.",
+  },
+  {
+    icon: ChecklistIcon,
+    title: "No new system to learn",
+    body: "We work around your current phone line, website and practice software instead of replacing them.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Who is Automatoro for?",
+    answer:
+      "Small and mid-size dental offices where the front desk spends too much time on forms, reminder calls and phone tag, especially offices that close early on Fridays or over the weekend.",
+  },
+  {
+    question: "Do we have to change our practice software?",
+    answer:
+      "No. We set things up around what you already use. How the details get into your software depends on your system, and we go through that with you before anything is built.",
+  },
+  {
+    question: "What about patient privacy?",
+    answer:
+      "Patient information is handled with care, only for the job it's needed for, and we walk you through where data goes before anything goes live. Recall texts only go to patients who agreed to receive texts from your office.",
+  },
+  {
+    question: "Does this replace my front desk?",
+    answer:
+      "No. It takes the repetitive part off their plate: retyping forms, chasing overdue patients, answering the same questions after hours. People still handle the patients.",
+  },
+  {
+    question: "How do we start?",
+    answer:
+      "Send a short message through the contact page or email youssef@automatoro.com. We start with a free one-page plan for your office.",
   },
 ];
 
 export default function Home() {
-  const latestPosts = getAllPosts().slice(0, 3);
-
   return (
     <main className="flex w-full max-w-5xl flex-col gap-20 px-6 py-16 sm:gap-24 sm:px-8 sm:py-24 lg:px-12">
       {/* Hero */}
       <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
           <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary sm:text-sm">
-            B2B Process Automation
+            For Dental Offices
           </span>
-          <h1 className="mb-5 text-4xl font-semibold leading-[1.1] tracking-tight text-on-surface sm:text-5xl md:text-6xl lg:text-7xl">
-            Eliminate manual busywork. <span className="text-primary">Automatically.</span>
+          <h1 className="mb-5 text-4xl font-semibold leading-[1.1] tracking-tight text-on-surface sm:text-5xl md:text-6xl">
+            Simple automations for <span className="text-primary">dental front desks.</span>
           </h1>
           <p className="mb-8 max-w-lg text-lg leading-8 text-on-surface-variant sm:text-xl sm:leading-9">
-            Connect your tools, stop re-typing the same brief between ClickUp and Airtable,
-            and scale your ops without adding headcount. Our tailored AI workflows do the
-            heavy lifting for you.
+            New-patient forms that arrive already typed, recall texts that fill cleaning
+            slots, and an answer for patients when your office is closed.
           </p>
           <div className="flex flex-wrap gap-4">
-            <a
-              href={DEMO_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cursor-pointer rounded-full bg-primary-container px-8 py-4 text-lg font-medium text-on-primary-container transition-transform hover:scale-[1.02] active:scale-95"
-            >
-              See it in action
-            </a>
             <Link
               href="/contact"
+              className="cursor-pointer rounded-full bg-primary-container px-8 py-4 text-lg font-medium text-on-primary-container transition-transform hover:scale-[1.02] active:scale-95"
+            >
+              Get a free plan for your office
+            </Link>
+            <Link
+              href="/services"
               className="cursor-pointer rounded-full border border-outline-variant px-8 py-4 text-lg font-medium text-on-surface transition-colors hover:bg-surface-container-low"
             >
-              Talk to an expert
+              See what we set up
             </Link>
           </div>
         </div>
@@ -163,42 +159,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Supported tools */}
-      <section className="flex flex-col gap-8">
-        <div className="text-center">
-          <h2 className="mb-2 font-mono text-xs uppercase tracking-widest text-primary sm:text-sm">
-            Works With What You Already Use
-          </h2>
-          <h3 className="text-3xl font-semibold tracking-tight text-on-surface sm:text-4xl">
-            Automation across the tools your team runs on.
-          </h3>
-        </div>
-        <div className="marquee-mask relative overflow-hidden">
-          <div className="marquee-track flex w-max gap-4">
-            {[...supportedTools, ...supportedTools].map((tool, index) => (
-              <span
-                key={`${tool.name}-${index}`}
-                className="flex flex-shrink-0 items-center gap-2 rounded-full border border-outline-variant/40 bg-surface-container-low px-6 py-3 text-base font-medium text-on-surface-variant sm:text-lg"
-              >
-                <tool.icon className="h-5 w-5" aria-hidden="true" />
-                {tool.name}
-              </span>
-            ))}
-          </div>
-        </div>
-        <p className="text-center text-base text-on-surface-variant/70">
-          {"Don't see your tool? If it has an API, we can probably connect it."}
-        </p>
-      </section>
-
       {/* Problem */}
       <section className="flex flex-col gap-10">
         <div>
           <h2 className="mb-2 font-mono text-xs uppercase tracking-widest text-primary sm:text-sm">
-            The Challenge
+            The Problem
           </h2>
           <h3 className="text-3xl font-semibold tracking-tight text-on-surface sm:text-4xl">
-            Stop throwing people at process problems.
+            Your front desk does the same work twice.
           </h3>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
@@ -215,25 +183,50 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Solution teaser */}
-      <section className="flex flex-col items-center gap-6 rounded-2xl border border-outline-variant/30 bg-surface-container-low p-8 text-center sm:p-12">
-        <ChecklistIcon className="h-10 w-10 text-primary" />
-        <h3 className="text-3xl font-semibold tracking-tight text-on-surface sm:text-4xl">
-          Enterprise-grade automation made simple.
-        </h3>
-        <p className="max-w-xl text-lg leading-8 text-on-surface-variant">
-          Deep tool integrations, a human-in-the-loop approval step on every workflow, and
-          automations built around how your team already works - not the other way around.
-        </p>
-        <p className="text-base text-on-surface-variant/80">
-          Already living in ClickUp and Airtable? That's exactly the setup we build around.
-        </p>
-        <Link
-          href="/services"
-          className="font-medium text-primary underline hover:opacity-80"
-        >
-          See the full framework
-        </Link>
+      {/* Services */}
+      <section className="flex flex-col gap-10">
+        <div>
+          <h2 className="mb-2 font-mono text-xs uppercase tracking-widest text-primary sm:text-sm">
+            What We Set Up
+          </h2>
+          <h3 className="text-3xl font-semibold tracking-tight text-on-surface sm:text-4xl">
+            Three automations, each built around your office.
+          </h3>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {services.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-xl border border-outline-variant/30 bg-surface-container-low p-6 sm:p-8"
+            >
+              <span className="mb-4 inline-block rounded-full bg-primary/10 px-3 py-1 font-mono text-xs text-primary sm:text-sm">
+                {item.tag}
+              </span>
+              <h4 className="mb-2 text-xl font-medium text-on-surface">{item.title}</h4>
+              <p className="text-lg leading-7 text-on-surface-variant">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="flex flex-col gap-10 rounded-2xl border border-outline-variant/30 bg-surface-container-low p-8 sm:p-12">
+        <div className="text-center">
+          <h2 className="mb-2 font-mono text-xs uppercase tracking-widest text-primary sm:text-sm">
+            How It Works
+          </h2>
+          <h3 className="text-3xl font-semibold tracking-tight text-on-surface sm:text-4xl">
+            It starts with a free plan.
+          </h3>
+        </div>
+        <div className="grid gap-8 md:grid-cols-3">
+          {steps.map((step) => (
+            <div key={step.title}>
+              <h4 className="mb-2 text-xl font-medium text-on-surface">{step.title}</h4>
+              <p className="text-lg leading-7 text-on-surface-variant">{step.body}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Benefits */}
@@ -256,46 +249,21 @@ export default function Home() {
       {/* FAQ */}
       <FaqSection faqs={faqs} />
 
-      {/* Latest from the blog */}
-      {latestPosts.length > 0 && (
-        <section className="flex flex-col gap-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="mb-2 font-mono text-xs uppercase tracking-widest text-primary sm:text-sm">
-                From The Blog
-              </h2>
-              <h3 className="text-3xl font-semibold tracking-tight text-on-surface sm:text-4xl">
-                Fresh thinking on process automation.
-              </h3>
-            </div>
-            <Link
-              href="/blog"
-              className="font-medium text-primary underline hover:opacity-80"
-            >
-              View all posts
-            </Link>
-          </div>
-          <BlogList posts={latestPosts} />
-        </section>
-      )}
-
       {/* CTA */}
       <section className="relative flex flex-col items-center gap-4 overflow-hidden rounded-3xl border border-outline-variant/30 bg-surface-container p-8 text-center sm:p-12 md:p-16 lg:p-20">
         <h2 className="text-3xl font-semibold tracking-tight text-on-surface sm:text-4xl md:text-5xl">
-          Ready to see how it works?
+          Want a free plan for your office?
         </h2>
         <p className="max-w-xl text-lg leading-8 text-on-surface-variant sm:text-xl">
-          See Automatoro in action with Task Router - a live example of a multi-step
-          automation with a human approval step built in.
+          Tell us your office name and what takes the most time at your front desk. We&apos;ll send
+          you a one-page plan, free, yours either way.
         </p>
-        <a
-          href={DEMO_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/contact"
           className="mt-2 cursor-pointer rounded-full bg-primary-container px-10 py-4 text-lg font-medium text-on-primary-container shadow-lg transition-transform hover:scale-[1.02]"
         >
-          View the demo
-        </a>
+          Get my free plan
+        </Link>
       </section>
     </main>
   );

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { BotIcon } from "@/app/icons";
 import { getAllPosts } from "@/lib/blog";
 
-const DEMO_LINK = "https://task-router-pi.vercel.app/";
 const LINKEDIN_URL = "https://www.linkedin.com/company/automatoro/posts/?feedView=all";
 
 function LinkedInIcon({ className }: { className?: string }) {
@@ -25,7 +24,6 @@ export default function Footer() {
       links: [
         { href: "/services", label: "Services" },
         { href: "/blog", label: "Blog" },
-        { href: DEMO_LINK, label: "Task Router Demo", newTab: true },
       ],
     },
     {
@@ -62,7 +60,7 @@ export default function Footer() {
             <span className="font-mono text-base font-bold text-on-surface">Automatoro</span>
           </Link>
           <p className="mb-5 max-w-xs text-sm leading-6 text-secondary">
-            AI-powered automation that connects the tools your team already uses.
+            Simple automations for dental front desks.
           </p>
           <a
             href={LINKEDIN_URL}

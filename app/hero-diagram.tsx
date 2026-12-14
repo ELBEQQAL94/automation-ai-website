@@ -1,8 +1,8 @@
 export function HeroDiagram() {
   const sources = [
-    { label: "Intake form", y: 24 },
-    { label: "Task board", y: 96 },
-    { label: "Spreadsheet", y: 168 },
+    { label: "Patient forms", y: 24 },
+    { label: "Missed calls", y: 96 },
+    { label: "Overdue recalls", y: 168 },
   ];
 
   return (
@@ -10,7 +10,7 @@ export function HeroDiagram() {
       viewBox="0 0 480 220"
       className="relative z-10 h-auto w-full"
       role="img"
-      aria-label="Diagram showing multiple tools feeding into an automated workflow with a human approval step"
+      aria-label="Diagram showing patient forms, missed calls and overdue recalls feeding into an automated workflow that your front desk approves"
     >
       {sources.map((s) => (
         <g key={s.label}>
@@ -58,7 +58,7 @@ export function HeroDiagram() {
         textAnchor="middle"
         className="fill-on-surface-variant font-mono text-[9px] uppercase tracking-wide"
       >
-        Human approval
+        Front desk approves
       </text>
 
       <line
@@ -84,7 +84,7 @@ export function HeroDiagram() {
         textAnchor="middle"
         className="fill-on-primary font-mono text-[9px] uppercase tracking-wide"
       >
-        Action taken
+        Patient booked
       </text>
     </svg>
   );

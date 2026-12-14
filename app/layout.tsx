@@ -22,24 +22,24 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Automatoro | Eliminate Manual Busywork",
+    default: "Automatoro | Automations for Dental Front Desks",
     template: "%s | Automatoro",
   },
   description:
-    "AI-powered automation that connects the tools your team already uses, cuts manual busywork, and keeps a human in control of every important decision.",
+    "Simple automations for dental front desks: new-patient intake by phone, recall texts that fill cleaning slots, and after-hours triage and booking.",
   openGraph: {
-    title: "Automatoro | Eliminate Manual Busywork",
+    title: "Automatoro | Automations for Dental Front Desks",
     description:
-      "AI-powered automation that connects the tools your team already uses, cuts manual busywork, and keeps a human in control of every important decision.",
+      "Simple automations for dental front desks: new-patient intake by phone, recall texts that fill cleaning slots, and after-hours triage and booking.",
     type: "website",
     url: SITE_URL,
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Automatoro | Eliminate Manual Busywork",
+    title: "Automatoro | Automations for Dental Front Desks",
     description:
-      "AI-powered automation that connects the tools your team already uses, cuts manual busywork, and keeps a human in control of every important decision.",
+      "Simple automations for dental front desks: new-patient intake by phone, recall texts that fill cleaning slots, and after-hours triage and booking.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -49,13 +49,13 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Automatoro",
   url: SITE_URL,
-  email: "elbeqqal.youssef@gmail.com",
+  email: "youssef@automatoro.com",
   sameAs: [LINKEDIN_URL],
   description:
-    "Automatoro is an AI-powered process automation service that connects the tools teams already use, cuts manual busywork, and keeps a human in control of every important decision.",
+    "Automatoro sets up simple automations for dental front desks: new-patient intake by phone, recall texts, and after-hours triage and booking.",
   founder: {
     "@type": "Person",
-    name: "Youssef Elbeqqal",
+    name: "Youssef El Beqqal",
   },
 };
 
